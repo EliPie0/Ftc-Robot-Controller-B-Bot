@@ -119,6 +119,14 @@ public class mec_wheels {
         }
     }
 
+    public void shooterMode(boolean shooterToggle, double intakeSpeed){
+        if (shooterToggle) {
+            flywheel.setPower(intakeSpeed);
+        } else {
+            flywheel.setPower(0);
+        }
+    }
+
     public void main(double x_axis, double y_axis, double rotation, double powerMulti){
         frontLPower = (y_axis + x_axis) + rotation;
         frontRPower = (y_axis - x_axis) - rotation;
