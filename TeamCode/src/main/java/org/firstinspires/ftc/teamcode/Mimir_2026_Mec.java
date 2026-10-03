@@ -79,6 +79,9 @@ public class Mimir_2026_Mec extends OpMode {
         hz = 1.0 / hzTimer.seconds();
         hzTimer.reset();
 
+        rotationMultiplier = 2.0 + (voltage - 10.0);
+        telemetry.addData("Battery Voltage", hardwareMap.voltageSensor.iterator().next().getVoltage());
+
         //setting gamepad variables with deadzone
         x_axis = Math.abs(gamepad1.right_stick_x) > 0.05 ? gamepad1.right_stick_x : 0;
         y_axis = Math.abs(gamepad1.right_stick_y) > 0.05 ? -gamepad1.right_stick_y : 0;
