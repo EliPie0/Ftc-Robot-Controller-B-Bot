@@ -42,6 +42,8 @@ public class Mimir_2026_Mec extends OpMode {
 
     //other
     boolean resetYaw;
+
+    double voltage = hardwareMap.voltageSensor.iterator().next().getVoltage();
     //intake
 
     boolean intakeToggle = false;
