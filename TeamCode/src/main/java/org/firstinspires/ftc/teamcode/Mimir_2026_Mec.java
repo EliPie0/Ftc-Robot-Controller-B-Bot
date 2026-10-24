@@ -110,10 +110,10 @@ public class Mimir_2026_Mec extends OpMode {
         drive.intakeMode(intakeToggle, intakeSpeed);
         drive.turboMode(turboToggle);
         drive.main(rotX, rotY, rotation, rotationMultiplier);
-        servos.servos_move(intakeToggle, intakeSpeed);
-        servos.shooterthingy(shooterToggle, intakeSpeed);
-        servos.indexerthingy(indexerRunning, intakeSpeed);
-        the_limelight.main();
+//        servos.servos_move(intakeToggle, intakeSpeed);
+//        servos.shooterthingy(shooterToggle, intakeSpeed);
+//        servos.indexerthingy(indexerRunning, intakeSpeed);
+//        the_limelight.main();
 
         if (resetYaw) {
             the_imu.resetYaw();
