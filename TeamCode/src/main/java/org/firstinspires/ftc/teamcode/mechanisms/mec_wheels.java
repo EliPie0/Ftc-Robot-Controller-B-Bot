@@ -26,7 +26,7 @@ public class mec_wheels {
     double tprBackRight;
     double backRPower;
 
-    private DcMotor intake_wheels;
+    //private DcMotor intake_wheels;
     double EqualizationPower;
 
     double driveSpeed;
@@ -50,7 +50,7 @@ public class mec_wheels {
         back_left = hwMap.get(DcMotorEx.class, "back_left");
         back_left.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         back_left.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        back_left.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_left.setDirection(DcMotorSimple.Direction.REVERSE);
         tprBackLeft = back_left.getMotorType().getTicksPerRev();
 
         back_right = hwMap.get(DcMotorEx.class, "back_right");
@@ -59,32 +59,24 @@ public class mec_wheels {
         back_right.setDirection(DcMotorEx.Direction.REVERSE);
         tprBackRight = back_right.getMotorType().getTicksPerRev();
 
-        intake_wheels = hwMap.get(DcMotor.class,"intake_wheels");
-        intake_wheels.setDirection(DcMotorSimple.Direction.REVERSE);
+//        intake_wheels = hwMap.get(DcMotor.class,"intake_wheels");
+//        intake_wheels.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public void setFrontLeft(double rps){
-        // -1 to 1
-        front_left.setVelocity(rps * tprFrontLeft);
-
+    public void setFrontLeft(double power) {
+        front_left.setPower(power);
     }
 
-    public void setFrontRight(double rps){
-        // -1 to 1
-        front_right.setVelocity(rps * tprFrontRight);
-
+    public void setFrontRight(double power) {
+        front_right.setPower(power);
     }
 
-    public void setBackLeft(double rps){
-        // -1 to 1
-        back_left.setVelocity(rps * tprBackLeft);
-
+    public void setBackLeft(double power) {
+        back_left.setPower(power);
     }
 
-    public void setBackRight(double rps){
-        // -1 to 1
-        back_right.setVelocity(rps * tprBackRight);
-
+    public void setBackRight(double power) {
+        back_right.setPower(power);
     }
 
     public double returnFrontLeftPower(){
@@ -111,45 +103,50 @@ public class mec_wheels {
         }
     }
 
-    public void intakeMode(boolean intakeToggle, double intakeSpeed){
-        if (intakeToggle) {
-            intake_wheels.setPower(intakeSpeed);
-        } else {
-            intake_wheels.setPower(0);
-        }
-    }
+//    public void intakeMode(boolean intakeToggle, double intakeSpeed){
+//        if (intakeToggle) {
+//            intake_wheels.setPower(intakeSpeed);
+//        } else {
+//            intake_wheels.setPower(0);
+//        }
+//    }
 
-    public void shooterMode(boolean shooterToggle, double intakeSpeed){
-        if (shooterToggle) {
-            flywheel.setPower(intakeSpeed);
-        } else {
-            flywheel.setPower(0);
-        }
-    }
+    public void main(
+            double x_axis,
+            double y_axis,
+            double rotation,
+            double powerMulti) {
 
-    public void main(double x_axis, double y_axis, double rotation, double powerMulti){
-        frontLPower = (y_axis + x_axis) + rotation;
-        frontRPower = (y_axis - x_axis) - rotation;
-        backLPower = (y_axis - x_axis) + rotation;
-        backRPower = (y_axis + x_axis) - rotation;
-        //Finds the equalization power by finding the max of all the powers.
-        this.EqualizationPower = JavaUtil.maxOfList(JavaUtil.createListWith(
-                Math.abs(frontLPower),
-                Math.abs(frontRPower),
-                Math.abs(backLPower),
-                Math.abs(backRPower)));
-        // Does equalization to make code not go over 1 and keep movement speed ratio between different motors & wheels.
-        if (this.EqualizationPower > 1) {
-            frontLPower = (frontLPower / this.EqualizationPower);
-            frontRPower = (frontRPower / this.EqualizationPower);
-            backLPower = (backLPower / this.EqualizationPower);
-            backRPower = (backRPower / this.EqualizationPower);
-        }
-        // Set Final Power
-        this.setFrontLeft(frontLPower * powerMulti * driveSpeed);
-        this.setFrontRight(frontRPower * powerMulti * driveSpeed);
-        this.setBackLeft(backLPower * powerMulti * driveSpeed);
-        this.setBackRight(backRPower * powerMulti * driveSpeed);
+        // Apply rotation scaling independently
+        rotation *= powerMulti;
+
+        // Mecanum mixing
+        frontLPower = y_axis + x_axis + rotation;
+        frontRPower = y_axis - x_axis - rotation;
+        backLPower  = y_axis - x_axis + rotation;
+        backRPower  = y_axis + x_axis - rotation;
+
+        // Normalize to keep every motor within [-1, 1]
+        double maxPower = Math.max(
+                1.0,
+                Math.max(
+                        Math.max(Math.abs(frontLPower),
+                                Math.abs(frontRPower)),
+                        Math.max(Math.abs(backLPower),
+                                Math.abs(backRPower))
+                )
+        );
+
+        frontLPower /= maxPower;
+        frontRPower /= maxPower;
+        backLPower /= maxPower;
+        backRPower /= maxPower;
+
+        // Apply normal/turbo speed
+        setFrontLeft(frontLPower * driveSpeed);
+        setFrontRight(frontRPower * driveSpeed);
+        setBackLeft(backLPower * driveSpeed);
+        setBackRight(backRPower * driveSpeed);
     }
 
 

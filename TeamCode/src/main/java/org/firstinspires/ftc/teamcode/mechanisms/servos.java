@@ -60,9 +60,6 @@ public class servos {
         }
     }
 
-
-
-
     public double getLeftServoPower(){
         return left_servo.getPower();
     }
