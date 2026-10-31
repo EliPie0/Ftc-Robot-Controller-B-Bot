@@ -60,7 +60,7 @@ public class mec_wheels {
         tprBackRight = back_right.getMotorType().getTicksPerRev();
 
         intake_wheels = hwMap.get(DcMotor.class,"intake_wheels");
-        intake_wheels.setDirection(DcMotorSimple.Direction.REVERSE);
+        intake_wheels.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
     public void setFrontLeft(double power) {
