@@ -103,13 +103,13 @@ public class mec_wheels {
         }
     }
 
-//    public void intakeMode(boolean intakeToggle, double intakeSpeed){
-//        if (intakeToggle) {
-//            intake_wheels.setPower(intakeSpeed);
-//        } else {
-//            intake_wheels.setPower(0);
-//        }
-//    }
+    public void intakeMode(boolean intakeToggle, double intakeSpeed){
+        if (intakeToggle) {
+            intake_wheels.setPower(intakeSpeed);
+        } else {
+            intake_wheels.setPower(0);
+        }
+    }
 
     public void main(
             double x_axis,

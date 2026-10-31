@@ -101,7 +101,7 @@ public class Mimir_2026_Mec extends OpMode {
         rotX = x_axis * Math.cos(botHeading) - y_axis * Math.sin(botHeading);
         rotY = x_axis * Math.sin(botHeading) + y_axis * Math.cos(botHeading);
 
-//        drive.intakeMode(intakeToggle, intakeSpeed);
+        drive.intakeMode(intakeToggle, intakeSpeed);
         drive.turboMode(turboToggle);
         drive.main(rotX, rotY, rotation, rotationMultiplier);
 //        servos.servos_move(intakeToggle, intakeSpeed);
