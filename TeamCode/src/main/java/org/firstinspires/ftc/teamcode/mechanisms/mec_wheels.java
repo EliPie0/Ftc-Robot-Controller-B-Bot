@@ -26,7 +26,7 @@ public class mec_wheels {
     double tprBackRight;
     double backRPower;
 
-    //private DcMotor intake_wheels;
+    private DcMotor intake_wheels;
     double EqualizationPower;
 
     double driveSpeed;
@@ -59,8 +59,8 @@ public class mec_wheels {
         back_right.setDirection(DcMotorEx.Direction.REVERSE);
         tprBackRight = back_right.getMotorType().getTicksPerRev();
 
-//        intake_wheels = hwMap.get(DcMotor.class,"intake_wheels");
-//        intake_wheels.setDirection(DcMotorSimple.Direction.REVERSE);
+        intake_wheels = hwMap.get(DcMotor.class,"intake_wheels");
+        intake_wheels.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void setFrontLeft(double power) {
