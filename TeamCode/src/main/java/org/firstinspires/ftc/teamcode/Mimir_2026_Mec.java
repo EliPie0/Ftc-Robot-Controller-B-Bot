@@ -37,7 +37,7 @@ public class Mimir_2026_Mec extends OpMode {
     double hz;
 
     //powers
-    double intakeSpeed = -1;
+    double intakeSpeed = 0;
     double rotationMultiplier = 2;
 
     //other
@@ -46,7 +46,8 @@ public class Mimir_2026_Mec extends OpMode {
     boolean intakeToggle = false;
     boolean intakeTrigger = false;
     boolean lastIntakeTrigger = false;
-    boolean shooterToggle = false;
+    boolean flywheel1Toggle = false;
+    boolean flywheel2Toggle = false;
 
 
     //turbo
@@ -54,7 +55,8 @@ public class Mimir_2026_Mec extends OpMode {
     boolean turboToggle = false;
     boolean turboTrigger = false;
     boolean lastTurboTrigger = false;
-    boolean lastShooterTrigger = false;
+    boolean lastflywheel1Trigger = false;
+    boolean lastflywheel2Trigger = false;
 
     @Override
     public void init() {
@@ -85,16 +87,16 @@ public class Mimir_2026_Mec extends OpMode {
         intakeTrigger = gamepad1.a;
 
         // Toggle once per press and restart the delay each time the shooter starts
-        if (gamepad1.y && !lastShooterTrigger) {
-            shooterToggle = !shooterToggle;
-            if (shooterToggle) {
-                shooterTimer.reset();
-            }
-        }
-        lastShooterTrigger = gamepad1.y;
+//        if (gamepad1.right_trigger && !lastflywheel1Trigger) {
+//            shooterToggle = !shooterToggle;
+//            if (shooterToggle) {
+//                shooterTimer.reset();
+//            }
+//        }
+//        lastShooterTrigger = gamepad1.y;
         // This delay estimates readiness; it does not measure motor speed.
-        boolean indexerRunning = shooterToggle
-                && shooterTimer.seconds() >= SHOOTER_SPINUP_SECONDS;
+//         boolean indexerRunning = shooterToggle
+//                && shooterTimer.seconds() >= SHOOTER_SPINUP_SECONDS;
 
         //calculating Mecanum power
         double botHeading = -the_imu.getHeading();
@@ -125,8 +127,8 @@ public class Mimir_2026_Mec extends OpMode {
         telemetry.addData("Gamepad1 A" , intakeTrigger);
         telemetry.addData("Turbo Mode?" , turboToggle);
         telemetry.addData("Intake Mode?" , intakeToggle);
-        telemetry.addData("Shooter", !shooterToggle ? "Off"
-                : indexerRunning ? "Feeding" : "Spinning up");
+//        telemetry.addData("Shooter", !shooterToggle ? "Off"
+//                : indexerRunning ? "Feeding" : "Spinning up");
         telemetry.addData("Heading (Degrees)" , the_imu.getHeading() * (180/Math.PI)); //shows the heading of the robot
         telemetry.addData("Loop Frequency (Hz)", hz);
 //        externalTelemetry("Target X", the_limelight.returnLLResultTx(), the_limelight.txTele()); //uses the external Telemetry function to only display data sometimes from the tank_limelight.java file.

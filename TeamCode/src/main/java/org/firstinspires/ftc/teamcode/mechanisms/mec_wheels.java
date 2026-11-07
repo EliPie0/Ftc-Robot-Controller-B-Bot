@@ -29,6 +29,14 @@ public class mec_wheels {
     private DcMotor intake_wheels;
     double EqualizationPower;
 
+    private DcMotorEx nectar_fw;
+    double tprNectarFw;
+    double nectarFwPower;
+
+    private DcMotorEx pollen_fw;
+    double tprPollenFw;
+    double PollenFwPower;
+
     double driveSpeed;
 
     //init for everything
@@ -61,6 +69,18 @@ public class mec_wheels {
 
         intake_wheels = hwMap.get(DcMotor.class,"intake_wheels");
         intake_wheels.setDirection(DcMotorSimple.Direction.FORWARD);
+
+        nectar_fw = hwMap.get(DcMotorEx.class, "nectar_fw");
+        nectar_fw.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        nectar_fw.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        nectar_fw.setDirection(DcMotorEx.Direction.REVERSE);
+        tprNectarFw = nectar_fw.getMotorType().getTicksPerRev();
+
+        pollen_fw = hwMap.get(DcMotorEx.class, "flywheel2");
+        pollen_fw.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        pollen_fw.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        pollen_fw.setDirection(DcMotorEx.Direction.REVERSE);
+        tprPollenFw = pollen_fw.getMotorType().getTicksPerRev();
     }
 
     public void setFrontLeft(double power) {
@@ -79,6 +99,14 @@ public class mec_wheels {
         back_right.setPower(power);
     }
 
+    public void setNectarFw(double power) {
+        nectar_fw.setPower(power);
+    }
+
+    public void setPollenFw(double power) {
+        pollen_fw.setPower(power);
+    }
+
     public double returnFrontLeftPower(){
         return front_left.getVelocity() / tprFrontLeft;
     }
@@ -95,6 +123,14 @@ public class mec_wheels {
 
         return back_right.getVelocity() / tprBackRight;
     }
+
+    public double returnNectarFwPower(){
+        return nectar_fw.getVelocity() / tprNectarFw;
+    }
+
+    public double returnPollenFwPower(){
+        return pollen_fw.getVelocity() / tprPollenFw;
+    }
     public void turboMode(boolean turboToggle){
         if (turboToggle){
             driveSpeed = 1;
@@ -105,7 +141,7 @@ public class mec_wheels {
 
     public void intakeMode(boolean intakeToggle, double intakeSpeed){
         if (intakeToggle) {
-            intake_wheels.setPower(intakeSpeed);
+            intake_wheels.setPower(-9);
         } else {
             intake_wheels.setPower(0);
         }
