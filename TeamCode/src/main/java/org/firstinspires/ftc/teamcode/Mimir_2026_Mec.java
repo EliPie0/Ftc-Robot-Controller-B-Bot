@@ -3,11 +3,8 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.mechanisms.IMU_setup;
-import org.firstinspires.ftc.teamcode.mechanisms.LIMELIGHT_setup;
 import org.firstinspires.ftc.teamcode.mechanisms.mec_wheels;
-import org.firstinspires.ftc.teamcode.mechanisms.servos;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -19,7 +16,9 @@ public class Mimir_2026_Mec extends OpMode {
     // servos servos = new servos(); //creates a new servo class
     // LIMELIGHT_setup the_limelight = new LIMELIGHT_setup(); // creates a new limelight class
     private final ElapsedTime hzTimer = new ElapsedTime(); // Timer for frequency tracking
-    private final ElapsedTime shooterTimer = new ElapsedTime();
+    private final ElapsedTime nectarFwTimer = new ElapsedTime();
+    private final ElapsedTime pollenFwTimer = new ElapsedTime();
+    private final ElapsedTime intakeTimer = new ElapsedTime();
     private static final double SHOOTER_SPINUP_SECONDS = 4.0;
 
     public void externalTelemetry(String name, double data, boolean telemetryTrigger){
@@ -37,7 +36,7 @@ public class Mimir_2026_Mec extends OpMode {
     double hz;
 
     //powers
-    double intakeSpeed = 0;
+    double intakeSpeed = 1;
     double rotationMultiplier = 2;
 
     //other
@@ -46,8 +45,8 @@ public class Mimir_2026_Mec extends OpMode {
     boolean intakeToggle = false;
     boolean intakeTrigger = false;
     boolean lastIntakeTrigger = false;
-    boolean flywheel1Toggle = false;
-    boolean flywheel2Toggle = false;
+    boolean nectarFwToggle = false;
+    boolean pollenFwToggle = false;
 
 
     //turbo
@@ -55,8 +54,8 @@ public class Mimir_2026_Mec extends OpMode {
     boolean turboToggle = false;
     boolean turboTrigger = false;
     boolean lastTurboTrigger = false;
-    boolean lastflywheel1Trigger = false;
-    boolean lastflywheel2Trigger = false;
+    boolean lastNectarFwToggle = false;
+    boolean lastPollenFwToggle = false;
 
     @Override
     public void init() {
@@ -86,17 +85,11 @@ public class Mimir_2026_Mec extends OpMode {
         turboTrigger = gamepad1.right_bumper;
         intakeTrigger = gamepad1.a;
 
-        // Toggle once per press and restart the delay each time the shooter starts
-//        if (gamepad1.right_trigger && !lastflywheel1Trigger) {
-//            shooterToggle = !shooterToggle;
-//            if (shooterToggle) {
-//                shooterTimer.reset();
-//            }
-//        }
-//        lastShooterTrigger = gamepad1.y;
-        // This delay estimates readiness; it does not measure motor speed.
-//         boolean indexerRunning = shooterToggle
-//                && shooterTimer.seconds() >= SHOOTER_SPINUP_SECONDS;
+        drive.intakeMode(gamepad2.right_bumper, 0.9);
+
+        drive.nectarFwMode(gamepad2.a, 1.0);
+
+        drive.pollenFwMode(gamepad2.b, 1.0);
 
         //calculating Mecanum power
         double botHeading = -the_imu.getHeading();
