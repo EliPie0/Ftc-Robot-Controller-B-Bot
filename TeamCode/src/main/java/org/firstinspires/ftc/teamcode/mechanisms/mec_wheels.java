@@ -70,14 +70,14 @@ public class mec_wheels {
         nectar_fw = hwMap.get(DcMotorEx.class, "nectar_fw");
         nectar_fw.setDirection(DcMotorSimple.Direction.REVERSE);
         nectar_fw.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        nectar_fw.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        nectar_fw.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         tprNectarFw = nectar_fw.getMotorType().getTicksPerRev();
         nectar_fw.setPower(0);
 
         pollen_fw = hwMap.get(DcMotorEx.class, "pollen_fw");
-        pollen_fw.setDirection(DcMotorSimple.Direction.REVERSE);
+        pollen_fw.setDirection(DcMotorSimple.Direction.FORWARD);
         pollen_fw.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        pollen_fw.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        pollen_fw.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         tprPollenFw = pollen_fw.getMotorType().getTicksPerRev();
         pollen_fw.setPower(0);
     }

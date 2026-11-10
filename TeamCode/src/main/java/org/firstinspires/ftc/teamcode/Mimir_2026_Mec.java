@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.IMU_setup;
 import org.firstinspires.ftc.teamcode.mechanisms.mec_wheels;
+import org.firstinspires.ftc.teamcode.mechanisms.servos;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -13,7 +14,7 @@ public class Mimir_2026_Mec extends OpMode {
 
     mec_wheels drive = new mec_wheels(); //creates a new drive class
     IMU_setup the_imu = new IMU_setup(); //creates a new imu class
-    // servos servos = new servos(); //creates a new servo class
+    servos servos = new servos(); //creates a new servo class
     // LIMELIGHT_setup the_limelight = new LIMELIGHT_setup(); // creates a new limelight class
     private final ElapsedTime hzTimer = new ElapsedTime(); // Timer for frequency tracking
     private final ElapsedTime nectarFwTimer = new ElapsedTime();
@@ -61,9 +62,12 @@ public class Mimir_2026_Mec extends OpMode {
     public void init() {
         //init motors and servos.
         drive.init(hardwareMap);
-        // servos.init(hardwareMap); // Added missing initialization
+        servos.init(hardwareMap); // Added missing initialization
         the_imu.init(hardwareMap); // initialization of IMU
         // the_limelight.init(hardwareMap); //initialization of limelight
+
+        telemetry.addData("Servo Init", "Completed");
+        telemetry.update();
     }
 
 //    @Override
@@ -85,23 +89,21 @@ public class Mimir_2026_Mec extends OpMode {
         turboTrigger = gamepad1.right_bumper;
         intakeTrigger = gamepad1.a;
 
-        drive.intakeMode(gamepad2.right_bumper, 0.9);
+        drive.intakeMode(gamepad1.a, 0.9);
+        drive.nectarFwMode((gamepad1.right_trigger != 0), 1.0);
+        drive.pollenFwMode((gamepad1.left_trigger != 0), 1.0);
 
-        drive.nectarFwMode(gamepad2.a, 1.0);
-
-        drive.pollenFwMode(gamepad2.b, 1.0);
+        servos.pollenGate((gamepad1.left_trigger != 0));
+        servos.nectarGate((gamepad1.right_trigger != 0));
 
         //calculating Mecanum power
         double botHeading = -the_imu.getHeading();
         rotX = x_axis * Math.cos(botHeading) - y_axis * Math.sin(botHeading);
         rotY = x_axis * Math.sin(botHeading) + y_axis * Math.cos(botHeading);
 
-        drive.intakeMode(intakeToggle, intakeSpeed);
+//        drive.intakeMode(intakeToggle, intakeSpeed);
         drive.turboMode(turboToggle);
         drive.main(rotX, rotY, rotation, rotationMultiplier);
-//        servos.servos_move(intakeToggle, intakeSpeed);
-//        servos.shooterthingy(shooterToggle, intakeSpeed);
-//        servos.indexerthingy(indexerRunning, intakeSpeed);
 //        the_limelight.main();
 
         if (resetYaw) {
@@ -132,6 +134,14 @@ public class Mimir_2026_Mec extends OpMode {
 //        if (the_limelight.noLimeTele()){ //same thing as the ones above but we can't use the function because the function only displays doubles as data.
 //            telemetry.addData("April Tag?", "No Tag Detected");
 //        }
+
+        telemetry.addData("Gamepad 2 A", gamepad1.a);
+        telemetry.addData("Gamepad 2 B", gamepad1.b);
+        telemetry.addData("Gamepad 2 RB", gamepad1.right_bumper);
+
+        telemetry.addData("Intake Command", gamepad1.right_bumper ? 0.5 : 0.0);
+        telemetry.addData("Nectar Command", gamepad1.a ? 0.5 : 0.0);
+        telemetry.addData("Pollen Command", gamepad1.b ? 0.5 : 0.0);
 
         telemetry.update();
 
