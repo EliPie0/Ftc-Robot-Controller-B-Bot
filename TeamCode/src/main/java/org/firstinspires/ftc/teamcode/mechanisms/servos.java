@@ -25,11 +25,21 @@ public class servos {
         nectar_gate = hwMap.get(Servo.class, "nectar_gate");
     }
 
+    private static final double POLLEN_CLOSED = 1;
+    private static final double POLLEN_OPEN = 0.5;
+
     public void pollenGate(boolean gateMode) {
-        pollen_gate.setPosition(gateMode ? 1.0 : 0.0);
+        pollen_gate.setPosition(
+                gateMode ? POLLEN_CLOSED : POLLEN_OPEN
+        );
     }
 
+    private static final double NECTAR_CLOSED = 0.5;
+    private static final double NECTAR_OPEN = 0.15;
+
     public void nectarGate(boolean gateMode) {
-        nectar_gate.setPosition(gateMode ? 1.0 : 0.0);
+        nectar_gate.setPosition(
+                gateMode ? NECTAR_OPEN : NECTAR_CLOSED
+        );
     }
 }

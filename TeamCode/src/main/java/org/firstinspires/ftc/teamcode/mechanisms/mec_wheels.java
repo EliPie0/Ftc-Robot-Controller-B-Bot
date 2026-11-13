@@ -128,12 +128,10 @@ public class mec_wheels {
         );
     }
 
-    // Toggle nectar flywheel
     public void nectarFwMode(boolean enabled, double speed) {
         setNectarFw(enabled ? speed : 0);
     }
 
-    // Toggle pollen flywheel
     public void pollenFwMode(boolean enabled, double speed) {
         setPollenFw(enabled ? speed : 0);
     }

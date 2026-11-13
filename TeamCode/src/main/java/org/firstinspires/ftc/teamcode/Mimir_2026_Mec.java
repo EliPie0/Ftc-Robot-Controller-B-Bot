@@ -90,11 +90,12 @@ public class Mimir_2026_Mec extends OpMode {
         intakeTrigger = gamepad1.a;
 
         drive.intakeMode(gamepad1.a, 0.9);
-        drive.nectarFwMode((gamepad1.right_trigger != 0), 1.0);
-        drive.pollenFwMode((gamepad1.left_trigger != 0), 1.0);
 
-        servos.pollenGate((gamepad1.left_trigger != 0));
-        servos.nectarGate((gamepad1.right_trigger != 0));
+        drive.nectarFwMode((gamepad1.right_trigger != 0), 0.7);
+        drive.pollenFwMode((gamepad1.left_trigger != 0), 0.7);
+
+        servos.pollenGate((gamepad1.left_bumper));
+        servos.nectarGate((gamepad1.right_bumper));
 
         //calculating Mecanum power
         double botHeading = -the_imu.getHeading();
