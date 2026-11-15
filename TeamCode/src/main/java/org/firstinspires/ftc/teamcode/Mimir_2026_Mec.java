@@ -89,22 +89,32 @@ public class Mimir_2026_Mec extends OpMode {
         turboTrigger = gamepad1.right_bumper;
         intakeTrigger = gamepad1.a;
 
-        drive.intakeMode(gamepad1.a, 0.9);
+        if (intakeTrigger && !lastIntakeTrigger) {
+            intakeToggle = !intakeToggle;
+        }
 
-        drive.nectarFwMode((gamepad1.right_trigger != 0), 0.7);
-        drive.pollenFwMode((gamepad1.left_trigger != 0), 0.7);
+        lastIntakeTrigger = intakeTrigger;
+
+        drive.intakeMode(gamepad1.a, 1.0);
+
+        drive.nectarFwMode((gamepad1.right_trigger != 0), 0.5);
+        drive.pollenFwMode((gamepad1.left_trigger != 0), 0.5);
 
         servos.pollenGate((gamepad1.left_bumper));
         servos.nectarGate((gamepad1.right_bumper));
 
         //calculating Mecanum power
-        double botHeading = -the_imu.getHeading();
-        rotX = x_axis * Math.cos(botHeading) - y_axis * Math.sin(botHeading);
-        rotY = x_axis * Math.sin(botHeading) + y_axis * Math.cos(botHeading);
-
+//        double botHeading = -the_imu.getHeading();
+//        rotX = x_axis * Math.cos(botHeading) - y_axis * Math.sin(botHeading);
+//        rotY = x_axis * Math.sin(botHeading) + y_axis * Math.cos(botHeading);
+//
 //        drive.intakeMode(intakeToggle, intakeSpeed);
+//        drive.turboMode(turboToggle);
+//        drive.main(rotX, rotY, rotation, rotationMultiplier);
+
         drive.turboMode(turboToggle);
-        drive.main(rotX, rotY, rotation, rotationMultiplier);
+        drive.main(x_axis, y_axis, rotation, rotationMultiplier);
+
 //        the_limelight.main();
 
         if (resetYaw) {
@@ -150,11 +160,6 @@ public class Mimir_2026_Mec extends OpMode {
             turboToggle = !turboToggle;
         }
         lastTurboTrigger = turboTrigger;
-
-        if (intakeTrigger && !lastIntakeTrigger) {
-            intakeToggle = !intakeToggle;
-        }
-        lastIntakeTrigger = intakeTrigger;
     }
 
 //    @Override

@@ -34,8 +34,8 @@ public class servos {
         );
     }
 
-    private static final double NECTAR_CLOSED = 0.5;
-    private static final double NECTAR_OPEN = 0.15;
+    private static final double NECTAR_CLOSED = 0.07;
+    private static final double NECTAR_OPEN = 0.03;
 
     public void nectarGate(boolean gateMode) {
         nectar_gate.setPosition(

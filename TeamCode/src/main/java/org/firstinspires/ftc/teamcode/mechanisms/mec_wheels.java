@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
 public class mec_wheels {
@@ -38,7 +39,6 @@ public class mec_wheels {
 
     //init for everything
     public void init(HardwareMap hwMap){
-
         //DcMotor Init
         front_left = hwMap.get(DcMotorEx.class, "front_left");
         front_left.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
@@ -66,6 +66,14 @@ public class mec_wheels {
 
         intake_wheels = hwMap.get(DcMotor.class,"intake_wheels");
         intake_wheels.setDirection(DcMotorSimple.Direction.FORWARD);
+
+        intake_wheels = hwMap.tryGet(DcMotor.class, "intake_wheels");
+
+        if (intake_wheels == null) {
+            throw new IllegalStateException(
+                    "intake_wheels is missing from active hardware configuration!"
+            );
+        }
 
         nectar_fw = hwMap.get(DcMotorEx.class, "nectar_fw");
         nectar_fw.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -185,6 +193,8 @@ public class mec_wheels {
 
         // Apply rotation scaling independently
         rotation *= powerMulti;
+
+        x_axis = -x_axis;
 
         // Mecanum mixing
         frontLPower = y_axis + x_axis + rotation;
