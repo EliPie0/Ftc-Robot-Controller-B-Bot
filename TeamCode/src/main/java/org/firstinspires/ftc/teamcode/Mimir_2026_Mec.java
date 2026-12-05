@@ -87,21 +87,37 @@ public class Mimir_2026_Mec extends OpMode {
         rotation = Math.abs(gamepad1.left_stick_x) > 0.05 ? gamepad1.left_stick_x : 0;
         resetYaw = gamepad1.back;
         turboTrigger = gamepad1.right_bumper;
-        intakeTrigger = gamepad1.a;
+        intakeTrigger = (gamepad1.right_trigger > 0.05);
 
+        // Intake toggle
         if (intakeTrigger && !lastIntakeTrigger) {
             intakeToggle = !intakeToggle;
         }
-
         lastIntakeTrigger = intakeTrigger;
 
-        drive.intakeMode(gamepad1.a, 1.0);
+// Flywheel trigger inputs
+        boolean nectarFwTrigger = gamepad2.right_trigger > 0.1;
+        boolean pollenFwTrigger = gamepad2.left_trigger > 0.1;
 
-        drive.nectarFwMode((gamepad1.right_trigger != 0), 0.5);
-        drive.pollenFwMode((gamepad1.left_trigger != 0), 0.5);
+// Nectar flywheel toggle
+        if (nectarFwTrigger && !lastNectarFwToggle) {
+            nectarFwToggle = !nectarFwToggle;
+        }
+        lastNectarFwToggle = nectarFwTrigger;
 
-        servos.pollenGate((gamepad1.left_bumper));
-        servos.nectarGate((gamepad1.right_bumper));
+// Pollen flywheel toggle
+        if (pollenFwTrigger && !lastPollenFwToggle) {
+            pollenFwToggle = !pollenFwToggle;
+        }
+        lastPollenFwToggle = pollenFwTrigger;
+
+// Apply motor states
+        drive.intakeMode(intakeToggle, intakeSpeed);
+        drive.nectarFwMode(nectarFwToggle, 0.5);
+        drive.pollenFwMode(pollenFwToggle, 0.45);
+
+        servos.pollenGate((gamepad2.left_bumper));
+        servos.nectarGate((gamepad2.right_bumper));
 
         //calculating Mecanum power
 //        double botHeading = -the_imu.getHeading();
@@ -145,14 +161,6 @@ public class Mimir_2026_Mec extends OpMode {
 //        if (the_limelight.noLimeTele()){ //same thing as the ones above but we can't use the function because the function only displays doubles as data.
 //            telemetry.addData("April Tag?", "No Tag Detected");
 //        }
-
-        telemetry.addData("Gamepad 2 A", gamepad1.a);
-        telemetry.addData("Gamepad 2 B", gamepad1.b);
-        telemetry.addData("Gamepad 2 RB", gamepad1.right_bumper);
-
-        telemetry.addData("Intake Command", gamepad1.right_bumper ? 0.5 : 0.0);
-        telemetry.addData("Nectar Command", gamepad1.a ? 0.5 : 0.0);
-        telemetry.addData("Pollen Command", gamepad1.b ? 0.5 : 0.0);
 
         telemetry.update();
 

@@ -24,8 +24,7 @@ public class IMU_setup {
 
             imu.initialize(new IMU.Parameters(RevOrientation));
         } catch (Exception e) {
-            imu = null;
-            // e contans the infromation of what when wrong so if that info is bad then it stopes the IMU code and moves on without errors
+            throw new RuntimeException("IMU setup failed", e);
         }
     }
 
